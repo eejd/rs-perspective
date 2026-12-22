@@ -3,6 +3,17 @@ cmake_minimum_required(VERSION 3.18.2)
 # Workaround for: https://gitlab.kitware.com/cmake/cmake/-/issues/22740
 set(D "$")
 
+# Dependency sources. When PSP_DEPENDENCY_ARCHIVE_DIR names a directory of checksummed
+# archives (for example MacPorts distfiles), each source comes from <dir>/<archive> and
+# nothing is fetched at build time. Unset, the upstream source in <upstream> is used.
+macro(psp_dep_source var archive hash upstream)
+    if(PSP_DEPENDENCY_ARCHIVE_DIR)
+        set(${var} "URL;${PSP_DEPENDENCY_ARCHIVE_DIR}/${archive};URL_HASH;SHA256=${hash}")
+    else()
+        set(${var} "${upstream}")
+    endif()
+endmacro()
+
 # ##################################################
 # Helper to grab dependencies from remote sources #
 # ##################################################
@@ -65,6 +76,11 @@ function(psp_build_dep name cmake_file)
             set(ARROW_ENABLE_THREADING ON)
         endif()
 
+        if(PSP_DEPENDENCY_ARCHIVE_DIR)
+            # Arrow otherwise downloads xsimd from GitHub at build time
+            set(ENV{ARROW_XSIMD_URL} "${PSP_DEPENDENCY_ARCHIVE_DIR}/xsimd-13.0.0.tar.gz")
+        endif()
+
         add_subdirectory(${CMAKE_BINARY_DIR}/${name}-src/cpp/
             ${CMAKE_BINARY_DIR}/${name}-build
             EXCLUDE_FROM_ALL
@@ -93,6 +109,11 @@ function(psp_build_dep name cmake_file)
                 psp_build_message("${Cyan}Patching abseil -Xarch_ copts (abseil-cpp#1707)${ColorReset}")
                 file(WRITE ${_absl_copts} "${_absl_copts_patched}")
             endif()
+        endif()
+
+        if(PSP_DEPENDENCY_ARCHIVE_DIR)
+            # protobuf's abseil fallback otherwise git-clones abseil at build time
+            set(FETCHCONTENT_SOURCE_DIR_ABSL ${CMAKE_BINARY_DIR}/abseil-src)
         endif()
 
         add_subdirectory(${CMAKE_BINARY_DIR}/${name}-src

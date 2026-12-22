@@ -403,6 +403,20 @@ endif()
 
 # Build (read: download and extract) header-only dependencies from external sources
 set(all_deps_INCLUDE_DIRS "")
+psp_dep_source(PSP_DATE_SOURCE "date-v3.0.0.tar.gz" 87bba2eaf0ebc7ec539e5e62fc317cb80671a337c1fb1b84cb9e4d42c6dbebe3
+    "GIT_REPOSITORY;https://github.com/HowardHinnant/date.git;GIT_TAG;v3.0.0")
+psp_dep_source(PSP_HOPSCOTCH_SOURCE "hopscotch-map-v2.3.1.tar.gz" 53dab49005cd5dc859f2546d0d3eef058ec7fb3b74fc3b19f4965a9a151e9b20
+    "GIT_REPOSITORY;https://github.com/Tessil/hopscotch-map.git;GIT_TAG;v2.3.1")
+psp_dep_source(PSP_ORDERED_MAP_SOURCE "ordered-map-v1.0.0.tar.gz" 49cd436b8bdacb01d5f4afd7aab0c0d6fa57433dfc29d65f08a5f1ed1e2af26b
+    "GIT_REPOSITORY;https://github.com/Tessil/ordered-map.git;GIT_TAG;v1.0.0")
+psp_dep_source(PSP_RAPIDJSON_SOURCE "rapidjson-d621dc9e9c77f81e5c8a35b8dcc16dcd63351321.tar.gz" 4d5f91c8c42823162c8628b18e9f3f22f3fca15e36594c074df615b21bdfc1ce
+    "GIT_REPOSITORY;https://github.com/tencent/rapidjson.git;GIT_TAG;d621dc9e9c77f81e5c8a35b8dcc16dcd63351321")
+psp_dep_source(PSP_BOOST_SOURCE "boost_1_82_0.tar.gz" 66a469b6e608a51f8347236f4912e27dc5c60c60d7d53ae9bfe4683316c6f04c
+    "URL;https://archives.boost.io/release/1.82.0/source/boost_1_82_0.tar.gz;URL;https://sourceforge.net/projects/boost/files/boost/1.82.0/boost_1_82_0.tar.gz;URL_HASH;SHA256=66a469b6e608a51f8347236f4912e27dc5c60c60d7d53ae9bfe4683316c6f04c")
+psp_dep_source(PSP_RE2_SOURCE "re2-2021-11-01.tar.gz" 8c45f7fba029ab41f2a7e6545058d9eec94eef97ce70df58e92d85cfc08b4669
+    "GIT_REPOSITORY;https://github.com/google/re2.git;GIT_TAG;2021-11-01")
+psp_dep_source(PSP_EXPRTK_SOURCE "exprtk-0.0.3.tar.gz" f9dec6975e86c702033d6a65ba9a0368eba31a61b89d74f2b5d24457c02c8439
+    "GIT_REPOSITORY;https://github.com/ArashPartow/exprtk.git;GIT_TAG;0.0.3")
 psp_build_dep("date" "${PSP_CMAKE_MODULE_PATH}/date.txt.in")
 psp_build_dep("hopscotch" "${PSP_CMAKE_MODULE_PATH}/hopscotch.txt.in")
 psp_build_dep("ordered-map" "${PSP_CMAKE_MODULE_PATH}/ordered-map.txt.in")
