@@ -403,11 +403,11 @@ endif()
 
 # Build (read: download and extract) header-only dependencies from external sources
 set(all_deps_INCLUDE_DIRS "")
-psp_dep_source(PSP_DATE_SOURCE "date-v3.0.0.tar.gz" 87bba2eaf0ebc7ec539e5e62fc317cb80671a337c1fb1b84cb9e4d42c6dbebe3
+psp_dep_source(PSP_DATE_SOURCE "v3.0.0.tar.gz" 87bba2eaf0ebc7ec539e5e62fc317cb80671a337c1fb1b84cb9e4d42c6dbebe3
     "GIT_REPOSITORY;https://github.com/HowardHinnant/date.git;GIT_TAG;v3.0.0")
-psp_dep_source(PSP_HOPSCOTCH_SOURCE "hopscotch-map-v2.3.1.tar.gz" 53dab49005cd5dc859f2546d0d3eef058ec7fb3b74fc3b19f4965a9a151e9b20
+psp_dep_source(PSP_HOPSCOTCH_SOURCE "v2.3.1.tar.gz" 53dab49005cd5dc859f2546d0d3eef058ec7fb3b74fc3b19f4965a9a151e9b20
     "GIT_REPOSITORY;https://github.com/Tessil/hopscotch-map.git;GIT_TAG;v2.3.1")
-psp_dep_source(PSP_ORDERED_MAP_SOURCE "ordered-map-v1.0.0.tar.gz" 49cd436b8bdacb01d5f4afd7aab0c0d6fa57433dfc29d65f08a5f1ed1e2af26b
+psp_dep_source(PSP_ORDERED_MAP_SOURCE "v1.0.0.tar.gz" 49cd436b8bdacb01d5f4afd7aab0c0d6fa57433dfc29d65f08a5f1ed1e2af26b
     "GIT_REPOSITORY;https://github.com/Tessil/ordered-map.git;GIT_TAG;v1.0.0")
 psp_dep_source(PSP_RAPIDJSON_SOURCE "rapidjson-d621dc9e9c77f81e5c8a35b8dcc16dcd63351321.tar.gz" 4d5f91c8c42823162c8628b18e9f3f22f3fca15e36594c074df615b21bdfc1ce
     "GIT_REPOSITORY;https://github.com/tencent/rapidjson.git;GIT_TAG;d621dc9e9c77f81e5c8a35b8dcc16dcd63351321")
