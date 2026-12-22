@@ -78,7 +78,7 @@ function(psp_build_dep name cmake_file)
 
         if(PSP_DEPENDENCY_ARCHIVE_DIR)
             # Arrow otherwise downloads xsimd from GitHub at build time
-            set(ENV{ARROW_XSIMD_URL} "${PSP_DEPENDENCY_ARCHIVE_DIR}/xsimd-13.0.0.tar.gz")
+            set(ENV{ARROW_XSIMD_URL} "${PSP_DEPENDENCY_ARCHIVE_DIR}/13.0.0.tar.gz")
         endif()
 
         add_subdirectory(${CMAKE_BINARY_DIR}/${name}-src/cpp/
