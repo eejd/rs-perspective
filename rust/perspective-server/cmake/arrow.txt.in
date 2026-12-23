@@ -8,7 +8,7 @@ cmake_policy(SET CMP0097 NEW)
 include(ExternalProject)
 # Substituted by configure_file: a checksummed local archive when
 # PSP_DEPENDENCY_ARCHIVE_DIR is set, otherwise the upstream git tag.
-if("${PSP_DEPENDENCY_ARCHIVE_DIR}")
+if(NOT "${PSP_DEPENDENCY_ARCHIVE_DIR}" STREQUAL "")
   ExternalProject_Add(apachearrow
     URL               "${PSP_DEPENDENCY_ARCHIVE_DIR}/apache-arrow-18.1.0.tar.gz"
     URL_HASH          SHA256=026ecabd74f7b075f6c74e5448132ba40f35688a29d07616bcc1bd976676706c

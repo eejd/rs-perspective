@@ -15,7 +15,7 @@ include(ExternalProject)
 # PSP_DEPENDENCY_ARCHIVE_DIR is set (protobuf plus the abseil-cpp release that
 # protobuf's cmake/abseil-cpp.cmake would otherwise fetch from git), otherwise
 # the upstream git sources.
-if("${PSP_DEPENDENCY_ARCHIVE_DIR}")
+if(NOT "${PSP_DEPENDENCY_ARCHIVE_DIR}" STREQUAL "")
   ExternalProject_Add(protobuf
     URL               "${PSP_DEPENDENCY_ARCHIVE_DIR}/v36.2.tar.gz"
     URL_HASH          SHA256=7e7eaf580ec77f1a392ff1ab1013c13d3b04a6716f002f697f67f3c1113f0530
