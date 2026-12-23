@@ -49,6 +49,7 @@ abi3 = ["pyo3/abi3-py311"]
 external-cpp = ["perspective-server/external-cpp"]
 generate-proto = ["perspective-client/generate-proto"]
 protoc-bin-vendored = ["perspective-client/protoc-bin-vendored"]
+omit_metadata = ["perspective-client/omit_metadata"]
 
 [lib]
 crate-type = ["cdylib"]
